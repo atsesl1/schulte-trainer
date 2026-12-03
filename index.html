@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f6fb">
+  <meta name="description" content="Таблицы Шульте с таймером и локальной историей тренировок.">
+  <title>Таблицы Шульте</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <button type="button" class="brand" id="home-link" aria-label="Шульте, главный экран">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Шульте</span>
+      </button>
+      <button type="button" class="nav-button" id="progress-link" aria-pressed="false">
+        <span class="chart-mark" aria-hidden="true"></span>Прогресс
+      </button>
+    </header>
+
+    <main>
+      <section class="screen home" id="home" aria-labelledby="home-title">
+        <div class="art" aria-hidden="true">
+          <div class="art-grid"></div>
+          <div class="art-target"></div>
+        </div>
+        <div class="home-copy">
+          <h1 id="home-title" tabindex="-1">Таблицы Шульте</h1>
+          <p>Смотрите в центр таблицы и нажимайте числа по порядку от&nbsp;1&nbsp;до&nbsp;25.</p>
+        </div>
+        <button type="button" class="primary" id="start">Начать</button>
+        <div class="today">
+          <span class="today-mark" aria-hidden="true"></span>
+          <span>Сегодня</span>
+          <strong id="today-count">0 раундов</strong>
+        </div>
+      </section>
+
+      <section class="screen training" id="training" aria-labelledby="training-title" hidden>
+        <div class="training-head">
+          <h1 id="training-title" tabindex="-1">Тренировка</h1>
+          <p>Удерживайте взгляд в центре таблицы.</p>
+        </div>
+        <dl class="metrics">
+          <div><dt>Следующее</dt><dd id="next" aria-live="polite">1</dd></div>
+          <div><dt>Время</dt><dd id="timer">0:00</dd></div>
+          <div><dt>Ошибки</dt><dd id="errors" aria-live="polite">0</dd></div>
+        </dl>
+        <div class="board" id="board" role="group" aria-label="Таблица из 25 чисел"></div>
+        <div class="pause-card" id="pause-card" hidden>
+          <h2 id="pause-title" tabindex="-1">Пауза</h2>
+          <button type="button" class="primary" id="resume">Продолжить</button>
+        </div>
+        <button type="button" class="secondary exit" id="exit">Выйти из раунда</button>
+      </section>
+
+      <section class="screen result" id="result" aria-labelledby="result-title" hidden>
+        <div class="result-mark" aria-hidden="true"></div>
+        <h1 id="result-title" tabindex="-1">Раунд завершён</h1>
+        <dl class="metrics result-metrics">
+          <div><dt>Время</dt><dd id="result-time"></dd></div>
+          <div><dt>Ошибки</dt><dd id="result-errors"></dd></div>
+        </dl>
+        <div class="result-comparison">
+          <dl class="previous-round" id="previous-round" hidden>
+            <dt>Прошлый раунд</dt>
+            <dd id="previous-round-time"></dd>
+          </dl>
+          <p id="round-comparison"></p>
+        </div>
+        <button type="button" class="primary" id="again">Ещё раунд</button>
+        <button type="button" class="secondary" id="result-home">На главный экран</button>
+      </section>
+
+      <section class="screen progress" id="progress" aria-labelledby="progress-title" hidden>
+        <h1 id="progress-title" tabindex="-1">Прогресс</h1>
+        <div class="record">
+          <h2>Лучшее время</h2>
+          <strong id="best-time">—</strong>
+          <p>Среди раундов без ошибок</p>
+        </div>
+        <div class="week-card">
+          <h2>Последние 7 дней</h2>
+          <ul class="week" id="week" role="list"></ul>
+        </div>
+        <div class="history">
+          <h2>История</h2>
+          <p id="empty-history">Здесь появятся завершённые раунды.</p>
+          <ol id="history-list" class="history-list" role="list"></ol>
+        </div>
+      </section>
+
+      <p class="notice" role="status" id="storage-notice" hidden>История недоступна. Результаты этой сессии могут исчезнуть после закрытия приложения.</p>
+      <noscript>Для тренировки включите JavaScript в Safari.</noscript>
+    </main>
+  </div>
+</body>
+</html>
